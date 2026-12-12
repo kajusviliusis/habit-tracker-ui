@@ -54,6 +54,7 @@
           </div>
 
           <p class="label">3. Dienos</p>
+          <p class="form-hint">Pasirinkite bent vieną dieną.</p>
           <div class="days-row">
             <button type="button" class="day-btn" data-day="1">Pr</button>
             <button type="button" class="day-btn" data-day="2">An</button>
@@ -89,7 +90,8 @@
       </div>
       <div class="progress-summary">
         <progress id="overall-progress" max="100" value="0" aria-label="Bendra pažanga"></progress>
-        <p>Bendra pažanga <strong id="overall-rate" aria-live="polite">–</strong></p>
+        <p class="progress-summary-value">Bendra pažanga <strong id="overall-rate" aria-live="polite">–</strong></p>
+        <p class="progress-explanation">Pažanga rodo, kokią dalį suplanuotų įpročių sėkmingai įgyvendinote per pasirinktą laikotarpį. Ateities dienos ir dienos iki įpročio sukūrimo neįskaičiuojamos.</p>
       </div>
       <p id="progress-empty" class="placeholder" hidden>Dar nėra įpročių.</p>
       <div id="progress-grid" hidden>
@@ -111,6 +113,7 @@
             <span>Pr</span><span>An</span><span>Tr</span><span>Kt</span><span>Pn</span><span>Š</span><span>S</span>
           </div>
           <div id="calendar-days" class="calendar-days"></div>
+          <ul id="calendar-habit-legend" class="calendar-habit-legend" aria-label="Įpročių spalvos"></ul>
         </div>
       </div>
       <div id="progress-bars">
@@ -133,6 +136,7 @@
         <button type="button" id="btn-next-day" class="btn-icon" aria-label="Kita diena">→</button>
       </div>
 
+      <p id="daily-count" class="daily-count" aria-live="polite" hidden></p>
       <div class="daily-panel">
         <p id="empty-state" class="placeholder" hidden>
           Dar neturite įpročių. Sukurkite pirmąjį mygtuku „+ Naujas įprotis“.

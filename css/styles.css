@@ -306,6 +306,12 @@ footer.app-main {
   background: var(--white);
 }
 
+.daily-count {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
 .group-title {
   font-size: 12px;
   font-weight: 600;
@@ -490,7 +496,7 @@ footer.app-main {
   margin-bottom: 20px;
 }
 
-.progress-summary p {
+.progress-summary-value {
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
@@ -501,6 +507,12 @@ footer.app-main {
 .progress-summary strong {
   color: var(--text);
   font-weight: 600;
+}
+
+.progress-explanation {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 progress {
@@ -705,6 +717,32 @@ button.progress-cell:focus-visible {
   margin-top: 4px;
 }
 
+.calendar-habit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.calendar-habit-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-habit-color {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
 .calendar-weekdays,
 .calendar-days {
   display: grid;
@@ -785,6 +823,12 @@ button.progress-cell:focus-visible {
   font-size: 14px;
   color: var(--text-muted);
   margin: 12px 0 4px;
+}
+
+.form-hint {
+  margin: -4px 0 10px;
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .name-row {

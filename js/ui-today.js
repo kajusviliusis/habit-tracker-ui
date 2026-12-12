@@ -5,6 +5,7 @@ import { renderProgress } from "./ui-progress.js";
 import { currentStreak } from "./stats.js";
 
 const emptyState = document.getElementById("empty-state");
+const dailyCount = document.getElementById("daily-count");
 const todoGroup = document.getElementById("todo-group");
 const todoList = document.getElementById("todo-list");
 const nottodoGroup = document.getElementById("nottodo-group");
@@ -233,16 +234,22 @@ export function renderList() {
     closeMenu();
     renderDate();
     const habits = getHabitsForDate(selectedDate);
+    const dateKey = toKey(selectedDate);
 
     todoList.innerHTML = "";
     nottodoList.innerHTML = "";
 
     let todoCount = 0;
     let nottodoCount = 0;
+    let completedCount = 0;
 
     // Skirtingi tipai pateikiami atskirose grupese.
     for (let i = 0; i < habits.length; i++) {
         const card = createHabitCard(habits[i]);
+        // Abieju tipu iprociai laikomi igyvendintais tik pazymeta diena.
+        if (isMarked(habits[i].id, dateKey)) {
+            completedCount++;
+        }
 
         if (habits[i].type === "todo") {
             todoList.appendChild(card);
@@ -255,6 +262,8 @@ export function renderList() {
 
     todoGroup.hidden = todoCount === 0;
     nottodoGroup.hidden = nottodoCount === 0;
+    dailyCount.hidden = habits.length === 0;
+    dailyCount.textContent = completedCount + " / " + habits.length + " įgyvendinta";
     // Atskiriame visiskai tuscia programa nuo dienos be suplanuotu iprociu.
     if (getHabits().length === 0) {
         emptyState.textContent = "Dar neturite įpročių. Sukurkite pirmąjį mygtuku „+ Naujas įprotis“.";

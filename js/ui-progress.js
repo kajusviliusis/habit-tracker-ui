@@ -12,6 +12,7 @@ const gridLegend = document.getElementById("grid-legend");
 const weekHead = document.getElementById("week-head");
 const monthCalendar = document.getElementById("month-calendar");
 const calendarDays = document.getElementById("calendar-days");
+const calendarHabitLegend = document.getElementById("calendar-habit-legend");
 const progressBars = document.getElementById("progress-bars");
 const viewSwitch = document.getElementById("view-switch");
 const viewButtons = document.querySelectorAll(".progress-view-btn");
@@ -223,6 +224,23 @@ function renderMonthCalendar(habits, start, end) {
     blank.setAttribute("aria-hidden", "true");
     calendarDays.appendChild(blank);
   }
+
+  // Legendoje rodome tik iprocius, kurie siame menesyje turi skaiciuojamu dienu.
+  for (const habit of habits) {
+    if (scheduledDays(habit, start, end) === 0) {
+      continue;
+    }
+
+    const item = document.createElement("li");
+    const color = document.createElement("span");
+    color.className = "calendar-habit-color";
+    color.style.backgroundColor = habit.color;
+    color.setAttribute("aria-hidden", "true");
+    item.appendChild(color);
+    item.appendChild(document.createTextNode(habit.name));
+    calendarHabitLegend.appendChild(item);
+  }
+  calendarHabitLegend.hidden = calendarHabitLegend.children.length === 0;
 }
 
 // Juostu rodinyje pateikiame kiekvieno iprocio procenta ir dienu skaiciu.
@@ -280,6 +298,7 @@ export function renderProgress() {
   progressList.innerHTML = "";
   gridList.innerHTML = "";
   calendarDays.innerHTML = "";
+  calendarHabitLegend.innerHTML = "";
   viewSwitch.hidden = !gridAvailable;
   progressNavigation.hidden = selectedPeriod === "all";
   progressEmpty.hidden = habits.length !== 0;
