@@ -4,6 +4,7 @@ import { countMarkedDays, dayState, overallRate, scheduledDays, successRate } fr
 
 const overallRateLabel = document.getElementById("overall-rate");
 const overallProgress = document.getElementById("overall-progress");
+const progressInfoButton = document.getElementById("progress-info-button");
 const progressEmpty = document.getElementById("progress-empty");
 const progressList = document.getElementById("progress-list");
 const progressGrid = document.getElementById("progress-grid");
@@ -27,6 +28,16 @@ let selectedPeriod = "all";
 let selectedView = "bars";
 let periodDate = today();
 let onGridChange = function () {};
+
+// Paspaudimas leidzia telefone atverti ir uzverti pazangos paaiskinima.
+progressInfoButton.addEventListener("click", function () {
+  const isOpen = progressInfoButton.getAttribute("aria-expanded") === "true";
+  progressInfoButton.setAttribute("aria-expanded", !isOpen);
+});
+
+progressInfoButton.addEventListener("blur", function () {
+  progressInfoButton.setAttribute("aria-expanded", "false");
+});
 
 // Pranesame dienos rodiniui, kai pakeiciamas savaites langelis.
 export function setOnGridChange(fn) {

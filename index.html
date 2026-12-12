@@ -90,8 +90,15 @@
       </div>
       <div class="progress-summary">
         <progress id="overall-progress" max="100" value="0" aria-label="Bendra pažanga"></progress>
-        <p class="progress-summary-value">Bendra pažanga <strong id="overall-rate" aria-live="polite">–</strong></p>
-        <p class="progress-explanation">Pažanga rodo, kokią dalį suplanuotų įpročių sėkmingai įgyvendinote per pasirinktą laikotarpį. Ateities dienos ir dienos iki įpročio sukūrimo neįskaičiuojamos.</p>
+        <div class="progress-summary-value">
+          <span>Bendra pažanga
+            <span class="progress-info">
+              <button type="button" id="progress-info-button" class="progress-info-button" aria-label="Apie bendrą pažangą" aria-describedby="progress-explanation" aria-expanded="false">i</button>
+              <span id="progress-explanation" class="progress-tooltip" role="tooltip">Pažanga rodo, kokią dalį suplanuotų įpročių sėkmingai įgyvendinote per pasirinktą laikotarpį. Ateities dienos ir dienos iki įpročio sukūrimo neįskaičiuojamos.</span>
+            </span>
+          </span>
+          <strong id="overall-rate" aria-live="polite">–</strong>
+        </div>
       </div>
       <p id="progress-empty" class="placeholder" hidden>Dar nėra įpročių.</p>
       <div id="progress-grid" hidden>
